@@ -2,59 +2,128 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111611" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d3f46a'/%3E%3Ctext x='7' y='44' font-family='sans-serif' font-weight='900' font-size='29' fill='%23111611'%3ETS%3C/text%3E%3C/svg%3E" />
-  <title>Taller Salvaje — Garage & criaturas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#131a14" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d3f46a'/%3E%3Ctext x='8' y='44' font-family='monospace' font-weight='900' font-size='28' fill='%23111611'%3ETS%3C/text%3E%3C/svg%3E" />
+  <title>Taller Salvaje — Aventura pixel en el Valle del Motor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="rail">
-      <a class="brand-mark" href="#garage" aria-label="Taller Salvaje"><span class="brand-icon">TS</span><span class="brand-word">TALLER<br><b>SALVAJE</b></span></a>
-      <div class="rail-label">TU MUNDO</div>
-      <nav class="main-nav" aria-label="Navegación principal">
-        <button class="nav-item active" data-view="garage"><span class="nav-icon">▦</span><span>Taller</span><i></i></button>
-        <button class="nav-item" data-view="wilds"><span class="nav-icon">⌁</span><span>Ruta salvaje</span><i></i></button>
-        <button class="nav-item" data-view="collection"><span class="nav-icon">◉</span><span>Garaje-dex</span><i></i></button>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Taller Salvaje">
+        <span class="brand-badge">TS</span>
+        <span class="brand-text"><b>TALLER</b><i>SALVAJE</i></span>
+      </a>
+      <nav class="tabs" aria-label="Secciones del juego">
+        <button class="tab" data-view="garage"><span aria-hidden="true">▦</span> TALLER</button>
+        <button class="tab" data-view="wilds"><span aria-hidden="true">✣</span> RUTA SALVAJE</button>
+        <button class="tab" data-view="collection"><span aria-hidden="true">◉</span> GARAJE-DEX</button>
       </nav>
-      <div class="rail-bottom"><div class="season-card"><span class="season-sun">✳</span><small>TEMPORADA 01</small><b>RUTA DEL<br>ÓXIDO</b><div class="season-progress"><span></span></div><small>Rango <strong>3</strong> · 240 / 500 XP</small></div><button class="sound-toggle" id="sound-toggle"><span>♫</span> Sonido <b>OFF</b></button></div>
-    </aside>
+      <div class="hud-resources">
+        <div class="res" title="Créditos"><span class="res-ico coin" aria-hidden="true"></span><b id="coins">1.240</b><small>CR</small></div>
+        <div class="res" title="Tornillos"><span class="res-ico bolt" aria-hidden="true"></span><b id="bolts">8</b><small>TORN</small></div>
+        <button id="sound-toggle" class="sound-btn" aria-pressed="false" aria-label="Activar o desactivar sonido">♪ <b>OFF</b></button>
+      </div>
+    </header>
 
-    <main class="main-area">
-      <header class="topbar"><div class="mobile-brand"><span class="brand-icon">TS</span><b>TALLER SALVAJE</b></div><div class="breadcrumbs"><span>VALLE DEL MOTOR</span><span class="crumb-slash">/</span><b id="crumb-current">TU TALLER</b></div><div class="top-actions"><div class="resource"><span class="coin-icon">◈</span><span id="coins">1.240</span></div><div class="resource bolts"><span>⚙</span><span id="bolts">8</span></div><button class="profile-button" aria-label="Perfil"><span class="avatar">N</span><span class="profile-copy"><b>NICO</b><small>Mecánico novato</small></span><span class="profile-chevron">⌄</span></button></div></header>
+    <main class="game-layout">
+      <section class="stage-column">
+        <div class="location-bar">
+          <span class="loc-dot" aria-hidden="true"></span>
+          <b id="location-name">TALLER SALVAJE</b>
+          <span class="loc-sub" id="location-sub">Bahía de reparación</span>
+          <span class="save-chip" id="save-chip">GUARDADO</span>
+        </div>
 
-      <section class="view active" id="view-garage">
-        <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> MARTES · 09:42 AM <span class="eyebrow-sep">—</span> CLIMA DESPEJADO</div><h1>BUEN DÍA, <em>NICO.</em></h1><p>Las llaves están listas. ¿Qué ponemos en marcha?</p></div><button class="icon-button notification" aria-label="Notificaciones">♧<i></i></button></div>
-        <div class="workbench-grid">
-          <div class="primary-column">
-            <article class="job-card" id="job-card">
-              <div class="job-topline"><div class="job-kicker"><span class="job-dot"></span> ORDEN DE TRABAJO <b>#0048</b></div><div class="job-status"><span></span> EN PROCESO</div></div>
-              <div class="vehicle-stage"><div class="stage-lines"></div><div class="stage-tag"><span>▧</span> BAHÍA 01 <i>·</i> ELEVADOR A</div><div class="vehicle-art" aria-label="Ilustración de un coche deportivo verde"><div class="car-shadow"></div><div class="car-body"><div class="car-roof"></div><div class="car-window front"></div><div class="car-window back"></div><div class="car-door-line"></div><div class="car-hood"></div><div class="car-bumper"></div><div class="car-light"></div><div class="car-wheel wheel-left"><span></span></div><div class="car-wheel wheel-right"><span></span></div><div class="car-stripe"></div></div><div class="car-label"><b>RAYO GT</b><small>2004 · COUPÉ CLÁSICO</small></div></div><div class="stage-side-note"><span>CLIENTE</span><b>DON TEO</b><span>REPUTACIÓN</span><div class="stars">★ ★ ★ ☆ ☆</div></div></div>
-              <div class="job-summary"><div class="job-title"><div><div class="eyebrow">EL MOTOR TOSIÓ TRES VECES…</div><h2>Un rugido que se apaga</h2></div><div class="deadline"><span>⌁</span> HOY, 18:00</div></div><p>«Mi Rayo ya no tira como antes. Hace un ruido raro al acelerar. ¿Le echas un ojo?»</p><div class="job-footer"><div class="reward"><span class="reward-icon">◈</span><span><b>+320</b><small>CRÉDITOS</small></span></div><div class="reward xp-reward"><span class="reward-icon">✳</span><span><b>+90 XP</b><small>REPUTACIÓN</small></span></div><button class="text-button" id="customer-tip">VER NOTA DEL CLIENTE <span>↗</span></button></div></div>
-            </article>
+        <div class="quick-team" id="quick-team" aria-label="Equipo activo"></div>
 
-            <section class="repair-panel" id="repair-panel"><div class="section-heading"><div><div class="eyebrow">DIAGNÓSTICO DEL VEHÍCULO</div><h2>Manos a la <em>obra.</em></h2></div><span class="task-counter" id="task-counter">0 / 3 LISTO</span></div><div class="repair-list" id="repair-list"></div><div class="finish-row"><div class="finish-hint" id="finish-hint"><span>ⓘ</span> Inspecciona el auto para encontrar los problemas.</div><button class="finish-button" id="finish-job" disabled>FINALIZAR TRABAJO <span>→</span></button></div></section>
-
-            <section class="crew-strip"><div class="crew-title"><div><div class="eyebrow">TU COMPAÑERO DE TALLER</div><h3>Equipo de <em>confianza</em></h3></div><button class="small-link" data-goto="collection">VER EQUIPO ↗</button></div><div class="crew-card" id="crew-card"></div></section>
+        <div class="console">
+          <div class="screen" id="screen">
+            <canvas id="game" width="240" height="160" tabindex="0" aria-label="Mapa del Valle del Motor. Usa las flechas o WASD para moverte y A, Z o Espacio para interactuar."></canvas>
+            <div class="fade-layer" id="fade-layer"></div>
+            <div class="encounter-flash" id="encounter-flash"></div>
+            <div class="dialogue" id="dialogue" hidden>
+              <div class="dialogue-speaker" id="dialogue-speaker"></div>
+              <p id="dialogue-text"></p>
+              <span class="dialogue-next" aria-hidden="true">▼</span>
+            </div>
           </div>
-          <aside class="side-column"><div class="side-card daily-card"><div class="side-card-head"><div><div class="eyebrow">ENCARGO DIARIO</div><h3>Manos limpias,<br><em>motor feliz.</em></h3></div><div class="daily-icon">✳</div></div><p>Completa una reparación y deja este motor como nuevo.</p><div class="daily-progress"><span id="daily-progress-bar"></span></div><div class="daily-foot"><span id="daily-progress-text">0 / 1 TRABAJO</span><b>+80 ◈</b></div></div>
-            <div class="side-card route-card"><div class="route-head"><div><div class="eyebrow">MÁS ALLÁ DEL ASFALTO</div><h3>La ruta <em>te llama.</em></h3></div><span class="route-arrow">↗</span></div><div class="route-art"><div class="route-sun"></div><div class="route-mountain m1"></div><div class="route-mountain m2"></div><div class="route-road"></div><div class="route-creature">✦</div><span class="route-location">KM 07 · DESGUACE</span></div><p>Algo se mueve entre los coches abandonados…</p><button class="route-button" data-goto="wilds">SALIR A EXPLORAR <span>→</span></button></div>
-            <div class="tip-card"><span class="tip-spark">✦</span><div><b>CONSEJO DE TALLER</b><p>Los compañeros de tipo <span class="type-text ember">Chispa</span> son buenos rastreando fallas eléctricas.</p></div></div>
-          </aside>
+          <div class="console-footer">
+            <span id="objective-text">Objetivo: examina el Rayo GT en el Taller.</span>
+            <span class="hint-desktop">FLECHAS/WASD mover · Z/ESPACIO interactuar · SHIFT correr · X menú</span>
+          </div>
+        </div>
+
+        <div class="touch-controls" id="touch-controls" aria-label="Controles táctiles">
+          <div class="dpad" aria-label="Cruceta de movimiento">
+            <button type="button" class="dpad-up" data-dir="up" aria-label="Mover arriba">▲</button>
+            <button type="button" class="dpad-left" data-dir="left" aria-label="Mover a la izquierda">◀</button>
+            <span class="dpad-hub" aria-hidden="true"></span>
+            <button type="button" class="dpad-right" data-dir="right" aria-label="Mover a la derecha">▶</button>
+            <button type="button" class="dpad-down" data-dir="down" aria-label="Mover abajo">▼</button>
+          </div>
+          <div class="action-pad">
+            <button type="button" id="btn-menu" class="pixel-btn b-btn" aria-label="Menú o cerrar">B</button>
+            <button type="button" id="btn-action" class="pixel-btn a-btn" aria-label="Interactuar o avanzar">A</button>
+          </div>
         </div>
       </section>
 
-      <section class="view" id="view-wilds"></section>
-      <section class="view" id="view-collection"></section>
-      <footer class="footer-note"><span>VALLE DEL MOTOR</span><span>HECHO CON GRASA, CAFÉ Y CORAZÓN <b>♥</b></span><span>V 1.0.4</span></footer>
+      <aside class="side-panel" aria-label="Información de juego">
+        <section class="pixel-card team-card">
+          <div class="card-head"><span>EQUIPO</span><small id="team-count">1 / 3</small></div>
+          <div id="team-list" class="team-list"></div>
+          <button type="button" class="pixel-btn wide" data-open="collection">VER GARAJE-DEX</button>
+        </section>
+
+        <section class="pixel-card objective-card">
+          <div class="card-head"><span>OBJETIVO</span></div>
+          <p id="side-objective">Examina y repara el Rayo GT.</p>
+          <div class="mini-progress"><span id="job-progress-bar"></span></div>
+          <div class="progress-meta"><small id="job-progress-text">0 / 3 sistemas</small><b id="rank-text">RANGO 3</b></div>
+          <div class="mini-progress xp"><span id="rank-progress-bar"></span></div>
+          <small id="rank-xp-text">240 / 500 XP</small>
+        </section>
+
+        <section class="pixel-card quest-card">
+          <div class="card-head"><span>ENCARGO DIARIO</span><b class="gold">+80 CR</b></div>
+          <p id="daily-text">Completa una reparación hoy.</p>
+          <div class="mini-progress"><span id="daily-bar"></span></div>
+        </section>
+
+        <section class="pixel-card tips-card">
+          <div class="card-head"><span>CONTROLES</span></div>
+          <ul class="controls-list">
+            <li><kbd>↑↓←→</kbd><kbd>WASD</kbd><span>Mover</span></li>
+            <li><kbd>Z</kbd><kbd>Espacio</kbd><span>Interactuar</span></li>
+            <li><kbd>Shift</kbd><span>Correr</span></li>
+            <li><kbd>X</kbd><span>Cerrar ventana</span></li>
+          </ul>
+        </section>
+      </aside>
     </main>
+
+    <footer class="footer-note">
+      <span>VALLE DEL MOTOR</span>
+      <span>HECHO CON GRASA, CAFÉ Y PÍXELES</span>
+      <span>V 2.0</span>
+    </footer>
   </div>
-  <div class="toast" id="toast" role="status"></div>
-  <div class="modal-backdrop" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="panel-overlay" hidden>
+    <section class="pixel-window panel-window" id="panel-window" role="dialog" aria-modal="true" aria-label="Ventana del juego"></section>
+  </div>
+
+  <div class="modal-overlay battle-overlay" id="battle-overlay" hidden>
+    <section class="battle-window" id="battle-window" role="dialog" aria-modal="true" aria-label="Combate salvaje"></section>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
